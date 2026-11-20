@@ -41,6 +41,7 @@ public class Game {
             case "south": exitNumber = 3; break;
             case "up": exitNumber = 4; break;
             case "down": exitNumber = 5; break;
+
             default:
                 print("Invalid direction.");
                 return;
@@ -97,7 +98,46 @@ public class Game {
             return;
         }
 
-        if (itemName.equalsIgnoreCase("Access Card")
+        if (itemName.equalsIgnoreCase("Security Key")) {
+
+            boolean hasKey = false;
+
+            for (Item item : inventory) {
+                if (item instanceof SecurityKey) {
+                    hasKey = true;
+                    break;
+                }
+            }
+
+            if (!hasKey) {
+                print("You don't have the Security Key.");
+                return;
+            }
+
+            for (int i = 0; i < 6; i++) {
+
+                Room nextRoom = currentRoom.getExit(i);
+
+                if (nextRoom != null
+                        && nextRoom.getName().equalsIgnoreCase("Security Room")) {
+
+                    if (nextRoom.isLocked()) {
+                        nextRoom.setLocked(false);
+                        print("You use the Security Key.");
+                        print("The Security Room door is now unlocked!");
+                    } else {
+                        print("The Security Room is already unlocked.");
+                    }
+
+                    return;
+                }
+            }
+
+            print("There is no Security Room door nearby.");
+
+        }
+
+        else if (itemName.equalsIgnoreCase("Access Card")
                 || itemName.equalsIgnoreCase("Keycard")) {
 
             boolean hasCard = false;
@@ -134,7 +174,9 @@ public class Game {
 
             print("There is no Laboratory door nearby.");
 
-        } else if (itemName.equalsIgnoreCase("code 1113")
+        }
+
+        else if (itemName.equalsIgnoreCase("code 1113")
                 || itemName.equals("1113")) {
 
             if (!codeDiscovered) {
@@ -267,10 +309,13 @@ public class Game {
                         new FileInputStream(SAVE_FILE))) {
 
             Room loadedRoom = (Room) inStream.readObject();
+
             ArrayList<Item> loadedInventory =
                     (ArrayList<Item>) inStream.readObject();
+
             ArrayList<Room> loadedRooms =
                     (ArrayList<Room>) inStream.readObject();
+
             boolean loadedCode = inStream.readBoolean();
 
             currentRoom = loadedRoom;

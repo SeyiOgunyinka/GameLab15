@@ -42,6 +42,7 @@ public class World {
                 descriptions.getOrDefault("Main Exit",
                         "You reached the main exit. Try to escape."));
 
+        securityroom.setLocked(true);
         laboratory.setLocked(true);
         lockedbasement.setLocked(true);
 
@@ -77,7 +78,7 @@ public class World {
         laboratory.addItem(new Item("Chemical Sample"));
         laboratory.addItem(new Computer());
 
-        hallway.addItem(new Item("Security Key"));
+        hallway.addItem(new SecurityKey());
 
         lockedbasement.addItem(new Item("Basement Key"));
 

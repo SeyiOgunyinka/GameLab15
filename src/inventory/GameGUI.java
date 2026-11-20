@@ -13,6 +13,7 @@ public class GameGUI extends JFrame {
     private JTextField commandInput;
 
     public GameGUI() {
+
         setTitle("Escape Room Game");
         setSize(600, 400);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -34,21 +35,33 @@ public class GameGUI extends JFrame {
         inputPanel.add(commandInput, BorderLayout.CENTER);
         inputPanel.add(enterButton, BorderLayout.EAST);
 
-        JPanel directionPanel = new JPanel(new GridLayout(2, 4, 5, 5));
+        JPanel directionPanel = new JPanel(
+                new GridLayout(3, 3, 5, 5));
 
         String[] commands = {
-            "North", "South", "East", "West",
-            "Up", "Down", "Take", "Inventory"
+            "North", "South", "East",
+            "West", "Up", "Down",
+            "Take", "Use", "Inventory"
         };
 
         for (String command : commands) {
+
             JButton button = new JButton(command);
 
             button.addActionListener(e -> {
+
                 if (command.equalsIgnoreCase("Take")) {
+
                     commandInput.setText("take ");
                     commandInput.requestFocusInWindow();
+
+                } else if (command.equalsIgnoreCase("Use")) {
+
+                    commandInput.setText("use ");
+                    commandInput.requestFocusInWindow();
+
                 } else {
+
                     processCommand(command);
                 }
             });
@@ -56,29 +69,37 @@ public class GameGUI extends JFrame {
             directionPanel.add(button);
         }
 
-        JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
+        JPanel bottomPanel = new JPanel(
+                new BorderLayout(5, 5));
+
         bottomPanel.add(directionPanel, BorderLayout.NORTH);
         bottomPanel.add(inputPanel, BorderLayout.SOUTH);
 
         setLayout(new BorderLayout(5, 5));
+
         add(scrollPane, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
 
         enterButton.addActionListener(e -> submitCommand());
-        commandInput.addActionListener(e -> submitCommand());
 
+        commandInput.addActionListener(e -> submitCommand());
         displayMessage("Welcome to Escape Room!");
         displayMessage(Game.getCurrentRoom().toString());
         displayMessage("Enter a command.");
     }
 
     public void displayMessage(String message) {
+
         output.append(message + "\n");
-        output.setCaretPosition(output.getDocument().getLength());
+
+        output.setCaretPosition(
+                output.getDocument().getLength());
     }
 
     private void submitCommand() {
+
         String command = commandInput.getText().trim();
+
         commandInput.setText("");
 
         if (!command.isEmpty()) {
@@ -97,31 +118,37 @@ public class GameGUI extends JFrame {
         displayMessage("> " + command);
 
         if (command.startsWith("take ")) {
+
             Game.takeItem(command.substring(5).trim());
             return;
         }
 
         if (command.startsWith("use ")) {
+
             Game.useItem(command.substring(4).trim());
             return;
         }
 
         if (command.startsWith("open ")) {
+
             Game.openItem(command.substring(5).trim());
             return;
         }
 
         if (command.startsWith("close ")) {
+
             Game.closeItem(command.substring(6).trim());
             return;
         }
 
         if (command.startsWith("read ")) {
+
             Game.readItem(command.substring(5).trim());
             return;
         }
 
         if (command.startsWith("talk to ")) {
+
             Game.talkToNPC(command.substring(8).trim());
             return;
         }
@@ -134,31 +161,43 @@ public class GameGUI extends JFrame {
             case "south":
             case "up":
             case "down":
+
                 Game.move(command);
                 break;
 
             case "take":
+
                 Game.takeItem("");
+                break;
+
+            case "use":
+
+                Game.useItem("");
                 break;
 
             case "i":
             case "inventory":
+
                 Game.showInventory();
                 break;
 
             case "save":
+
                 Game.saveGame();
                 break;
 
             case "load":
+
                 Game.loadGame();
                 break;
 
             case "exit":
+
                 displayMessage("Thanks for playing!");
                 break;
 
             default:
+
                 displayMessage(
                     "Invalid command. Try directions, take, use, "
                     + "open, close, read, talk to, inventory, save, load, or exit."
@@ -168,9 +207,11 @@ public class GameGUI extends JFrame {
     }
 
     public static void main(String[] args) {
+
         SwingUtilities.invokeLater(() -> {
-            GameGUI gui = new GameGUI();
-            gui.setVisible(true);
+
+            Game.runGame();
+
         });
     }
 }
