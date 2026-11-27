@@ -37,12 +37,14 @@ public class Computer extends Item {
         }
     }
 
-    public void readResearchFiles() {
+    public boolean readResearchFiles() {
 
         if (isOpen) {
             researchFiles.read();
+            return true;
         } else {
             Game.print("You must open the computer first.");
+            return false;
         }
     }
 

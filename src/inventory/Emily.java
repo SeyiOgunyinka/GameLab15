@@ -209,4 +209,37 @@ public class Emily extends NPC {
                 break;
         }
     }
+
+
+    @Override
+    public void give(Item item) throws ItemNotAccepted {
+
+        if (item.getName().equalsIgnoreCase("Chemical Sample")) {
+
+            say("That's one of the samples from our experiments! "
+                    + "This confirms what I suspected about the laboratory.");
+
+            say("Thank you for bringing me this evidence. "
+                    + "I remember that the basement door was protected "
+                    + "by a secret combination. You should investigate "
+                    + "the Laboratory Computer. The research files "
+                    + "might reveal the code.");
+
+        }
+
+        else if (item.getName().equalsIgnoreCase("Access Card")) {
+
+            say("You found the Access Card! This could help us "
+                    + "access restricted areas of the laboratory.");
+
+        }
+
+        else {
+
+            throw new ItemNotAccepted(
+                    "Emily doesn't want the " + item.getName() + "."
+            );
+
+        }
+    }
 }

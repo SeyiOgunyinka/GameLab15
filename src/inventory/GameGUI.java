@@ -153,6 +153,21 @@ public class GameGUI extends JFrame {
             return;
         }
 
+        if (command.startsWith("give ")) {
+
+            String giving = command.substring(5).trim();
+
+            String[] parts = giving.split("\\s+to\\s+", 2);
+
+            if (parts.length == 2) {
+                Game.giveItem(parts[0].trim(), parts[1].trim());
+            } else {
+                displayMessage("Use: give [item] to [NPC].");
+            }
+
+            return;
+        }
+
         switch (command) {
 
             case "east":
@@ -200,7 +215,7 @@ public class GameGUI extends JFrame {
 
                 displayMessage(
                     "Invalid command. Try directions, take, use, "
-                    + "open, close, read, talk to, inventory, save, load, or exit."
+                    + "open, close, read, talk to, give, inventory, save, load, or exit."
                 );
                 break;
         }

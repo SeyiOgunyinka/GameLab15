@@ -78,6 +78,58 @@ public class Game {
         print("You picked up the " + item.getName() + ".");
     }
 
+    public static void giveItem(String itemName, String npcName) {
+
+        if (itemName == null || itemName.trim().isEmpty()
+                || npcName == null || npcName.trim().isEmpty()) {
+
+            print("Specify an item and an NPC.");
+            return;
+        }
+
+        if (currentRoom == null) {
+            print("You are not in a room.");
+            return;
+        }
+
+        NPC npc = currentRoom.getNPC(npcName.trim());
+
+        if (npc == null) {
+            print("That NPC is not in this room.");
+            return;
+        }
+
+        Item itemToGive = null;
+
+        for (Item item : inventory) {
+
+            if (item.getName().equalsIgnoreCase(itemName.trim())) {
+                itemToGive = item;
+                break;
+            }
+        }
+
+        if (itemToGive == null) {
+            print("You don't have the " + itemName + ".");
+            return;
+        }
+
+        try {
+
+            npc.give(itemToGive);
+
+            inventory.remove(itemToGive);
+
+            print("You gave the " + itemToGive.getName()
+                    + " to " + npc.getName() + ".");
+
+        } catch (ItemNotAccepted e) {
+
+            print(e.getMessage());
+
+        }
+    }
+
     public static void showInventory() {
 
         if (inventory.isEmpty()) {
@@ -211,6 +263,11 @@ public class Game {
 
     public static void openItem(String itemName) {
 
+        if (itemName == null || itemName.trim().isEmpty()) {
+            print("Specify an item to open.");
+            return;
+        }
+
         Item item = currentRoom.getItem(itemName);
 
         if (item == null) {
@@ -225,7 +282,6 @@ public class Game {
                 print("The computer is already open.");
             } else {
                 computer.open();
-                print("The computer displays classified research files.");
             }
 
         } else {
@@ -234,6 +290,11 @@ public class Game {
     }
 
     public static void closeItem(String itemName) {
+
+        if (itemName == null || itemName.trim().isEmpty()) {
+            print("Specify an item to close.");
+            return;
+        }
 
         Item item = currentRoom.getItem(itemName);
 
@@ -247,6 +308,11 @@ public class Game {
 
     public static void readItem(String itemName) {
 
+        if (itemName == null || itemName.trim().isEmpty()) {
+            print("Specify something to read.");
+            return;
+        }
+
         if (itemName.equalsIgnoreCase("Research Files")) {
 
             Item item = currentRoom.getItem("Laboratory Computer");
@@ -255,11 +321,8 @@ public class Game {
 
                 Computer computer = (Computer) item;
 
-                if (computer.isOpen()) {
-                    computer.readResearchFiles();
+                if (computer.readResearchFiles()) {
                     codeDiscovered = true;
-                } else {
-                    print("You must open the computer first.");
                 }
 
             } else {

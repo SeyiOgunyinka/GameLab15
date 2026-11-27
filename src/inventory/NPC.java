@@ -85,8 +85,14 @@ public class NPC implements Serializable {
         }
     }
 
+    public void give(Item item) throws ItemNotAccepted {
+
+        throw new ItemNotAccepted(
+                name + " doesn't want the " + item.getName() + "."
+        );
+    }
+
     public String getName() {
         return name;
     }
 }
-
